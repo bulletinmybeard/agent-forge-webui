@@ -448,7 +448,14 @@ export function Tabs({
     }
     // Kept state restores in the same commit. The hash is the explicit request, so it runs after that.
     const timer = window.setTimeout(() => apply(true), 0)
-    const onHash = () => apply(true)
+    const onHash = () => {
+      if (!tabHash()) {
+        const first = tabKey.split('|').find((item) => item.endsWith(':0:0'))
+        if (first) onChangeRef.current(first.slice(0, -4))
+        return
+      }
+      apply(true)
+    }
     window.addEventListener('hashchange', onHash)
     return () => {
       window.clearTimeout(timer)
