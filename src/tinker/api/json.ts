@@ -112,7 +112,10 @@ export function fromCsv(input: string): Record<string, string>[] {
     body
       // Only the empty row a trailing newline leaves behind is dropped. A row of
       // genuinely empty fields is data.
-      .filter((cells, index) => !(index === body.length - 1 && cells.length === 1 && cells[0] === ''))
+      .filter(
+        (cells, index) =>
+          !(/[\r\n]$/.test(input) && index === body.length - 1 && cells.length === 1 && cells[0] === ''),
+      )
       .map((cells) => {
         const out: Record<string, string> = {}
         cells.forEach((cell, i) => {
