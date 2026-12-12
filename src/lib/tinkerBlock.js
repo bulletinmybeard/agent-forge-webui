@@ -140,9 +140,9 @@ function columnsOf(value) {
 
 function cellsOf(value, columns) {
   if (!object(value)) return null;
-  const cells = {};
+  const cells = Object.create(null);
   for (const column of columns) {
-    if (!(column.id in value) || value[column.id] == null) {
+    if (!Object.prototype.hasOwnProperty.call(value, column.id) || value[column.id] == null) {
       cells[column.id] = "";
       continue;
     }
