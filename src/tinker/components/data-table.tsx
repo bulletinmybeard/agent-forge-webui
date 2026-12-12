@@ -202,6 +202,18 @@ export function DataTable<T>({
   const [sortKey, setSortKey] = useState<string | null>(null)
   const [sortDir, setSortDir] = useState<'asc' | 'desc' | null>(null)
   const [order, setOrder] = useState(() => columns.map((column) => column.id))
+  useEffect(() => {
+    setOrder((currentOrder) => {
+      const ids = columns.map((column) => column.id)
+      const next = [
+        ...currentOrder.filter((id) => ids.includes(id)),
+        ...ids.filter((id) => !currentOrder.includes(id)),
+      ]
+      return currentOrder.length === next.length && currentOrder.every((id, index) => id === next[index])
+        ? currentOrder
+        : next
+    })
+  }, [columns])
   const [hidden, setHidden] = useState<string[]>([])
   const [selected, setSelected] = useState<string[]>([])
   const [page, setPage] = useState(0)
