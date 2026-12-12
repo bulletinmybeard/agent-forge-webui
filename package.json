@@ -37,6 +37,11 @@
     "remark-gfm": "^4.0.1",
     "uuid": "^14.0.3"
   },
+  "overrides": {
+    "monaco-editor": {
+      "dompurify": "^3.5.1"
+    }
+  },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
     "@tailwindcss/postcss": "^4.3.5",
