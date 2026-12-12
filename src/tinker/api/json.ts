@@ -98,11 +98,14 @@ export function fromCsv(input: string): Record<string, string>[] {
   if (!rawHeader) return []
 
   // Duplicate headers would otherwise silently lose a column.
-  const seen = new Map<string, number>()
+  const seen = new Set<string>()
+  const reserved = new Set(rawHeader)
   const header = rawHeader.map((name) => {
-    const count = (seen.get(name) ?? 0) + 1
-    seen.set(name, count)
-    return count === 1 ? name : `${name}_${count}`
+    let next = name
+    let count = 2
+    while (seen.has(next) || (next !== name && reserved.has(next))) next = `${name}_${count++}`
+    seen.add(next)
+    return next
   })
 
   return (
