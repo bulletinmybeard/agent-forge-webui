@@ -118,7 +118,14 @@ export function fromCsv(input: string): Record<string, string>[] {
         cells.forEach((cell, i) => {
           // Cells past the header width keep their value under a generated key
           // rather than being thrown away.
-          out[header[i] ?? `column_${i + 1}`] = cell
+          let key = header[i] ?? `column_${i + 1}`
+          if (header[i] === undefined) {
+            let suffix = 2
+            while (header.includes(key) || Object.prototype.hasOwnProperty.call(out, key)) {
+              key = `column_${i + 1}_${suffix++}`
+            }
+          }
+          out[key] = cell
         })
         for (const name of header) if (!(name in out)) out[name] = ''
         return out
