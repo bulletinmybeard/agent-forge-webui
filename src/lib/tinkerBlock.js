@@ -249,7 +249,7 @@ function barChart(props) {
     if (!object(item) || !object(item.values)) return null;
     const groupLabel = requiredText(item.label, 80);
     if (!groupLabel) return null;
-    const values = {};
+    const values = Object.create(null);
     for (const id of ids) {
       if (!(id in item.values) || item.values[id] == null) continue;
       const value = num(item.values[id]);
