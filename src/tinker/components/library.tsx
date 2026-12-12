@@ -304,7 +304,8 @@ export function CheckboxGroup({
   onToggle: (id: string, checked: boolean) => void
 }) {
   const checked = options.filter((option) => option.checked).length
-  const all = options.length > 0 && checked === options.length
+  const enabled = options.filter((option) => !option.disabled)
+  const all = enabled.length > 0 && enabled.every((option) => option.checked)
   const showAll = options.length >= 3
   return (
     <fieldset className="tl-checks">
@@ -314,9 +315,10 @@ export function CheckboxGroup({
           <input
             type="checkbox"
             checked={all}
+            disabled={enabled.length === 0}
             onChange={() => {
               const next = !all
-              for (const option of options) onToggle(option.id, next)
+              for (const option of enabled) onToggle(option.id, next)
             }}
           />
           <span>Select all</span>
