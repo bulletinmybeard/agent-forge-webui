@@ -55,6 +55,7 @@ The deployment admin signs in with `AGENTFORGE_ADMIN_USERNAME` and `AGENTFORGE_A
 With the admin password set, nothing in the app loads until `GET /api/auth/me` succeeds. A 401 is the sign-in page. `auth_required: false` leaves the wall down, which is a local AgentForge install with no script keys and no admin password.
 
 An admin can do this in the WebUI:
+
 - Settings > Account shows the signed-in name, logs out, creates or revokes API keys, and holds model instructions
 - Settings > Users lists people, creates a user, edits a name or password, and deletes a user. The admin row is listed and cannot be edited or deleted here. Delete removes that user's chats and the rest of their WebUI data on the AgentForge side
 - **Login** on another user's row asks for confirmation, then opens AgentForge as that user. Chats, linked accounts, cached DB schemas, and model instructions are theirs. A banner at the top names the user and returns to the admin session. **Log out** ends the session instead of returning. Login is not on the admin row, and it is not available while the banner is up
@@ -66,6 +67,7 @@ Model instructions are per person. The admin text is `user_context.md` on the Ag
 ## Getting started
 
 Prerequisites:
+
 - **Node 20.19+** (`engines` in `package.json`)
 - A running [AgentForge](https://github.com/bulletinmybeard/agent-forge) backend **[v0.22.0](https://github.com/bulletinmybeard/agent-forge/releases/tag/v0.22.0)** (`scripts/deploy-local.sh` brings the stack up with the web service on `:8200`)
 
@@ -99,6 +101,7 @@ scripts/teardown-web-local.sh  # stop and remove it
 It expects an AgentForge backend reachable at `http://host.docker.internal:8200` (the default from the backend's `scripts/deploy-local.sh`).
 
 Flags:
+
 - `--dev` (alias `--hot`): skip the container and run the Vite dev server with hot reload on the same port, proxying `/ws` `/api` `/uploads` `/trips` to the backend. The fast inner loop: no image, no rebuilds, instant reloads on save
 - `--no-build`: recreate the container without rebuilding the image
 - `--no-cache`: force a clean image build (no Docker layer cache)
