@@ -115,6 +115,24 @@ export const useAgent = () => {
   }, []);
 
   const [selectedProvider, setSelectedProvider] = useState("default");
+  const [effortLevels, setEffortLevels] = useState(null);
+  const [selectedEffort, setSelectedEffort] = useState(null);
+  const effortTouchedRef = useRef(false);
+
+  useEffect(() => {
+    fetch("/api/effort-levels")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!data) return;
+        setEffortLevels(data);
+        setSelectedEffort((prev) => prev ?? data.default ?? "medium");
+      })
+      .catch(() => setEffortLevels(null));
+  }, []);
+
+  useEffect(() => {
+    effortTouchedRef.current = false;
+  }, [urlSessionId]);
 
   const [commandNotes, setCommandNotes] = useState(new Map());
 
@@ -183,6 +201,7 @@ export const useAgent = () => {
     if (!urlSessionId) {
       setMessages([]);
       setSessionTitle("");
+      setSelectedEffort(null);
       setCommandNotes(new Map());
       runningRef.current = false;
       setRunning(false);
@@ -251,7 +270,11 @@ export const useAgent = () => {
           ...prev,
           sessionId: urlSessionId,
           canvas_enabled: session.canvas_enabled ?? prev.canvas_enabled,
+          effort: session.effort ?? null,
         }));
+        if (!effortTouchedRef.current) {
+          setSelectedEffort(session.effort || null);
+        }
       }
 
       const notesMap = new Map();
@@ -1558,6 +1581,7 @@ export const useAgent = () => {
       if (selectedProvider && selectedProvider !== "default" && !alreadyStamped) {
         overrides.provider = selectedProvider;
       }
+      if (selectedEffort) overrides.effort = selectedEffort;
       return {
         id: `q${++queueIdRef.current}`,
         text,
@@ -1566,7 +1590,7 @@ export const useAgent = () => {
         interrupt,
       };
     },
-    [incognito, pendingFiles, selectedProvider, sessionInfo?.provider_override],
+    [incognito, pendingFiles, selectedProvider, selectedEffort, sessionInfo?.provider_override],
   );
 
   dispatchRef.current = (item) => {
@@ -1917,6 +1941,23 @@ export const useAgent = () => {
     providers,
     selectedProvider,
     setSelectedProvider,
+    effortLevels,
+    selectedEffort,
+    changeEffort: useCallback(async (name) => {
+      effortTouchedRef.current = true;
+      setSelectedEffort(name);
+      const sid = sessionIdRef.current;
+      if (!sid) return;
+      try {
+        await fetch(`/api/sessions/${sid}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ effort: name }),
+        });
+      } catch {
+        // The next query still sends overrides.effort, which stamps the row.
+      }
+    }, []),
     pendingFiles,
     uploadFiles,
     removePendingFile,

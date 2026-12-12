@@ -1,0 +1,95 @@
+/* Tinker Lab components read --tl-*. Alias them onto the active AgentForge theme.
+   Do not import Tinker Lab tokens.css: it sets a light :root and font files this app does not ship. */
+
+:root {
+  --tl-bg: var(--mail-bg-reading);
+  --tl-surface: var(--mail-bg-elevated);
+  --tl-surface-raised: var(--mail-bg-panel);
+  --tl-field: var(--mail-bg-input);
+  --tl-border: var(--mail-border);
+  --tl-border-strong: var(--mail-border-strong);
+  --tl-line: var(--mail-border-row);
+  --tl-text: var(--mail-text);
+  --tl-text-secondary: var(--mail-text-secondary);
+  --tl-text-muted: var(--mail-text-muted);
+  --tl-text-subtle: var(--mail-text-label);
+  --tl-text-faint: var(--mail-text-faint);
+  --tl-accent: var(--mail-accent);
+  --tl-accent-text: var(--mail-text-inverse);
+  --tl-focus: var(--mail-accent);
+  --tl-success: var(--mail-success);
+  --tl-success-text: var(--mail-success-text);
+  --tl-warning: var(--mail-warning);
+  --tl-danger: var(--mail-danger);
+
+  /* First series follows the theme. The rest stay distinct on a dark surface. */
+  --tl-series-1: var(--mail-accent);
+  --tl-series-2: #5dcec8;
+  --tl-series-3: var(--mail-warning);
+  --tl-series-4: var(--mail-important);
+  --tl-series-5: #f0a0c0;
+  --tl-series-6: var(--mail-success);
+
+  --tl-disabled: var(--mail-bg-hover);
+  --tl-chip: var(--mail-accent-fill-soft);
+  --tl-chip-text: var(--mail-accent-chip);
+  --tl-chip-border: var(--mail-accent);
+  --tl-info-bg: var(--mail-accent-fill-soft);
+  --tl-info-border: var(--mail-accent);
+  --tl-success-bg: var(--mail-success-bg);
+  --tl-success-border: var(--mail-success-border);
+  --tl-warning-bg: var(--mail-warning-bg);
+  --tl-warning-border: var(--mail-warning-border);
+  --tl-danger-bg: var(--mail-danger-bg);
+  --tl-danger-border: var(--mail-danger-border);
+  --tl-danger-solid-border: var(--mail-danger-border);
+  --tl-badge-neutral-bg: var(--mail-accent-fill-soft);
+  --tl-badge-neutral-text: var(--mail-accent-chip);
+  --tl-badge-success-bg: var(--mail-success-bg);
+  --tl-badge-success-text: var(--mail-success-text);
+  --tl-badge-danger-bg: var(--mail-danger-bg);
+  --tl-badge-danger-text: var(--mail-danger-text);
+  --tl-diff-add: var(--mail-success-bg);
+  --tl-diff-del: var(--mail-danger-bg);
+  --tl-tooltip-bg: var(--mail-bg-outside);
+  --tl-tooltip-text: var(--mail-text);
+
+  --tl-space-1: 0.25rem;
+  --tl-space-2: 0.5rem;
+  --tl-space-3: 0.75rem;
+  --tl-space-4: 1rem;
+  --tl-space-5: 1.5rem;
+  --tl-space-6: 2rem;
+  --tl-space-7: 3rem;
+
+  --tl-radius-sm: 6px;
+  --tl-radius: 10px;
+  --tl-radius-lg: 14px;
+  --tl-radius-xl: 16px;
+
+  --tl-shadow: 0 1px 2px rgb(0 0 0 / 40%);
+  --tl-shadow-pop: 0 12px 32px rgb(0 0 0 / 45%);
+  --tl-focus-ring: 0 0 0 3px color-mix(in srgb, var(--mail-accent) 22%, transparent);
+
+  --tl-wash: 12%;
+  --tl-wash-far: 8%;
+  --tl-pattern: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%237fb2ff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+
+  --tl-font: var(--mail-font);
+  --tl-font-mono: var(--mail-font-mono);
+  --tl-size-sm: 0.8125rem;
+  --tl-size-base: 0.9375rem;
+  --tl-size-lg: 1.125rem;
+  --tl-size-xl: 1.75rem;
+  --tl-size-2xl: 2.5rem;
+  --tl-leading: 1.55;
+  --tl-leading-tight: 1.15;
+  --tl-control-sm: 36px;
+  --tl-control: 44px;
+  --tl-control-lg: 52px;
+}
+
+/* Copied controls.css paints date inputs light unless data-theme="dark". This app never sets that. */
+.tl-datetime {
+  color-scheme: dark;
+}

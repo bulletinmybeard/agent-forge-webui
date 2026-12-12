@@ -15,6 +15,7 @@ import {
   proseDisplay,
   removeEmptyFence,
 } from "../lib/promptBlocks";
+import { isSubmitChord } from "../lib/submitChord";
 import PromptHighlight from "./PromptHighlight";
 
 const revealCaret = (el) => {
@@ -144,7 +145,8 @@ const PromptEditor = forwardRef(function PromptEditor(
 
   const onProseKeyDown = (index, e) => {
     if (e.nativeEvent.isComposing) return;
-    if (e.key === "Enter" && !e.shiftKey) {
+    if (isSubmitChord(e)) {
+      e.preventDefault();
       onKeyDown?.(e);
       return;
     }
@@ -154,6 +156,11 @@ const PromptEditor = forwardRef(function PromptEditor(
 
   const onFenceKeyDown = (index, e) => {
     if (e.nativeEvent.isComposing) return;
+    if (isSubmitChord(e)) {
+      e.preventDefault();
+      onKeyDown?.(e);
+      return;
+    }
     const el = e.currentTarget;
     const empty =
       e.key === "Backspace" &&

@@ -120,4 +120,31 @@ const assert = (cond, msg) => {
   assert(display === "# Hello", `bare wrap stripped: ${display}`);
 }
 
+// Names stuffed into tinker fences become one list, not tinker cards.
+{
+  const src = [
+    "```tinker",
+    "lambda-lemur",
+    "docker-dragon",
+    "```",
+    "```tinker",
+    "vector-vortex",
+    "```",
+  ].join("\n");
+  const out = protectHtmlInMarkdown(src);
+  assert(!out.includes("```"), `invalid tinker fences must be unwrapped: ${out}`);
+  assert(out.includes("- lambda-lemur"), `first name: ${out}`);
+  assert(out.includes("- docker-dragon"), `second name: ${out}`);
+  assert(out.includes("- vector-vortex"), `third name: ${out}`);
+}
+
+// A real component fence stays a tinker fence.
+{
+  const body = '{"component":"Stats","props":{"items":[{"value":"12","label":"files"}]}}';
+  const src = `\`\`\`tinker\n${body}\n\`\`\``;
+  const out = protectHtmlInMarkdown(src);
+  assert(out.includes("```tinker"), `valid component fence must stay: ${out}`);
+  assert(out.includes('"component":"Stats"'), `json kept: ${out}`);
+}
+
 console.log("markdown.test.js: all ok");

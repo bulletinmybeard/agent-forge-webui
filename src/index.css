@@ -369,6 +369,36 @@
   background: var(--mail-bg-hover, #1e293b);
 }
 
+/* Tinker blocks sit inside the markdown article. Undo list markers and zebra rows. */
+.markdown-content .tinker-block {
+  margin: 0.75rem 0 1rem;
+  min-width: 0;
+  max-width: 100%;
+}
+.markdown-content .tinker-block pre {
+  overflow: hidden;
+  max-width: 100%;
+}
+.markdown-content .tinker-block ul,
+.markdown-content .tinker-block ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.markdown-content .tinker-block li::before {
+  content: none;
+}
+.markdown-content .tinker-block table {
+  margin: 0;
+}
+.markdown-content .tinker-block th {
+  background: transparent;
+}
+.markdown-content .tinker-block tr:nth-child(even) td,
+.markdown-content .tinker-block tr:hover td {
+  background: transparent;
+}
+
 .markdown-content blockquote {
   border-left: 3px solid var(--mail-accent, #4f46e5);
   padding: 0.3em 0.75em;

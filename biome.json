@@ -58,5 +58,36 @@
         "organizeImports": "on"
       }
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["src/tinker/**"],
+      "formatter": {
+        "lineWidth": 120
+      },
+      "javascript": {
+        "formatter": {
+          "quoteStyle": "single",
+          "semicolons": "asNeeded"
+        }
+      },
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noInvalidGridAreas": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/tinker/index.js"],
+      "assist": {
+        "actions": {
+          "source": {
+            "organizeImports": "off"
+          }
+        }
+      }
+    }
+  ]
 }
