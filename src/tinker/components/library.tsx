@@ -912,7 +912,11 @@ export function KeyValueTable({
         return (
           <div className="tl-kv-row" data-empty={empty ? '' : undefined} key={row.id}>
             <dt>{row.key}</dt>
-            <dd data-tl="result-value">{href ? <span data-open-url={href}>{row.value}</span> : row.value}</dd>
+            <dd data-tl="result-value">
+              {href ? (
+                <a href={href} target="_blank" rel="noopener noreferrer">{row.value}</a>
+              ) : row.value}
+            </dd>
             {showCopy ? row.copy === false || empty ? <span /> : <CopyButton text={row.value} quiet /> : null}
           </div>
         )
