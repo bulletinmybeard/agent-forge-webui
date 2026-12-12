@@ -142,7 +142,7 @@ function compareIds(a: string, b: string): number {
 
 function csvCell(value: string | number): string {
   const text = String(value)
-  return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text
+  return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text
 }
 
 function Highlight({ text, hits }: { text: string; hits: readonly number[] }) {
