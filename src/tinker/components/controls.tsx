@@ -354,7 +354,7 @@ export function Segmented<T extends string>({
   disabledTitle?: string
 }) {
   return (
-    <div className="tl-segmented" data-size={size} role="radiogroup" aria-label={label}>
+    <div className="tl-segmented" data-size={size} role="group" aria-label={label}>
       {options.map((option) => {
         const off = disabled?.includes(option) ?? false
         return (
