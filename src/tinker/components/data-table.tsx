@@ -205,10 +205,7 @@ export function DataTable<T>({
   useEffect(() => {
     setOrder((currentOrder) => {
       const ids = columns.map((column) => column.id)
-      const next = [
-        ...currentOrder.filter((id) => ids.includes(id)),
-        ...ids.filter((id) => !currentOrder.includes(id)),
-      ]
+      const next = [...currentOrder.filter((id) => ids.includes(id)), ...ids.filter((id) => !currentOrder.includes(id))]
       return currentOrder.length === next.length && currentOrder.every((id, index) => id === next[index])
         ? currentOrder
         : next

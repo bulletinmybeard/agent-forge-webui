@@ -921,8 +921,12 @@ export function KeyValueTable({
             <dt>{row.key}</dt>
             <dd data-tl="result-value">
               {href ? (
-                <a href={href} target="_blank" rel="noopener noreferrer">{row.value}</a>
-              ) : row.value}
+                <a href={href} target="_blank" rel="noopener noreferrer">
+                  {row.value}
+                </a>
+              ) : (
+                row.value
+              )}
             </dd>
             {showCopy ? row.copy === false || empty ? <span /> : <CopyButton text={row.value} quiet /> : null}
           </div>

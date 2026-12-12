@@ -124,7 +124,7 @@ export function fromCsv(input: string): Record<string, string>[] {
           let key = header[i] ?? `column_${i + 1}`
           if (header[i] === undefined) {
             let suffix = 2
-            while (header.includes(key) || Object.prototype.hasOwnProperty.call(out, key)) {
+            while (header.includes(key) || Object.hasOwn(out, key)) {
               key = `column_${i + 1}_${suffix++}`
             }
           }

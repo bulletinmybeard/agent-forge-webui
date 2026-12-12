@@ -142,7 +142,7 @@ function cellsOf(value, columns) {
   if (!object(value)) return null;
   const cells = Object.create(null);
   for (const column of columns) {
-    if (!Object.prototype.hasOwnProperty.call(value, column.id) || value[column.id] == null) {
+    if (!Object.hasOwn(value, column.id) || value[column.id] == null) {
       cells[column.id] = "";
       continue;
     }
@@ -183,7 +183,8 @@ function stats(props) {
 function simpleTable(props) {
   const caption = requiredText(props.caption, 200);
   const columns = columnsOf(props.columns);
-  if (!caption || !columns || new Set(columns.map((column) => column.id)).size !== columns.length) return null;
+  if (!caption || !columns || new Set(columns.map((column) => column.id)).size !== columns.length)
+    return null;
   const rows = rowsOf(props.rows, columns, { allowEmpty: true });
   const footer = props.footer == null ? [] : rowsOf(props.footer, columns, { allowEmpty: true });
   if (!rows || !footer) return null;
@@ -413,7 +414,7 @@ export function parseTinkerBlock(source) {
   if (!object(data)) return null;
   const name = typeof data.component === "string" ? data.component : data.type;
   if (typeof name !== "string") return null;
-  if (!Object.prototype.hasOwnProperty.call(SANITIZERS, name)) return null;
+  if (!Object.hasOwn(SANITIZERS, name)) return null;
   const sanitize = SANITIZERS[name];
   const props = object(data.props)
     ? data.props
