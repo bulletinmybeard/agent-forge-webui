@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { rememberRecentMode } from "../lib/modePicker";
 import { isSubmitChord } from "../lib/submitChord";
+import EffortSelector from "./EffortSelector";
 import HelpModal from "./HelpModal";
 import ModeSelector from "./ModeSelector";
 import PromptEditor from "./PromptEditor";
 import PromptQueue from "./PromptQueue";
-import EffortSelector from "./EffortSelector";
 import ProviderSelector from "./ProviderSelector";
 import WorkdirChip from "./WorkdirChip";
 
