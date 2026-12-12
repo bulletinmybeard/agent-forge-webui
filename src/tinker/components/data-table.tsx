@@ -314,7 +314,7 @@ export function DataTable<T>({
   const copyCsv = async () => {
     const chosen = new Set(selected)
     const picked = rows.filter((row) => chosen.has(rowId(row)))
-    const head = visible.map((id) => byId.get(id)?.label ?? id).join(',')
+    const head = visible.map((id) => csvCell(byId.get(id)?.label ?? id)).join(',')
     const body = picked.map((row) => visible.map((id) => csvCell(byId.get(id)?.value(row) ?? '')).join(',')).join('\n')
     const ok = await api.clipboard.copy(`${head}\n${body}`)
     setCopied(ok ? 'ok' : 'fail')
