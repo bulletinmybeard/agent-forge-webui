@@ -78,12 +78,21 @@ function takeId(value, index, fallback) {
 }
 
 function unique(items) {
-  const seen = new Map();
+  const reserved = new Set(items.map((item) => item.id));
+  const seen = new Set();
   return items.map((item) => {
-    const count = seen.get(item.id) ?? 0;
-    seen.set(item.id, count + 1);
-    if (count === 0) return item;
-    return { ...item, id: `${item.id}-${count + 1}`.slice(0, ID_MAX) };
+    if (!seen.has(item.id)) {
+      seen.add(item.id);
+      return item;
+    }
+    let id;
+    let count = 2;
+    do {
+      const suffix = `-${count++}`;
+      id = `${item.id.slice(0, ID_MAX - suffix.length)}${suffix}`;
+    } while (reserved.has(id));
+    reserved.add(id);
+    return { ...item, id };
   });
 }
 
