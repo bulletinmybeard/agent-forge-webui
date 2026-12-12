@@ -413,8 +413,8 @@ export function parseTinkerBlock(source) {
   if (!object(data)) return null;
   const name = typeof data.component === "string" ? data.component : data.type;
   if (typeof name !== "string") return null;
+  if (!Object.prototype.hasOwnProperty.call(SANITIZERS, name)) return null;
   const sanitize = SANITIZERS[name];
-  if (!sanitize) return null;
   const props = object(data.props)
     ? data.props
     : Object.fromEntries(
