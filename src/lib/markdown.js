@@ -137,7 +137,8 @@ function splitFences(src) {
  * Returns null when the fence should stay.
  */
 function unwrapTinkerFence(body) {
-  if (parseTinkerBlock(body)) return null;
+  const trimmed = body.trimStart();
+  if (parseTinkerBlock(body) || trimmed.startsWith("{") || trimmed.startsWith("[")) return null;
   const lines = body
     .split("\n")
     .map((line) => line.trim())
