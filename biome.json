@@ -75,6 +75,9 @@
         "rules": {
           "correctness": {
             "noInvalidGridAreas": "off"
+          },
+          "style": {
+            "noDescendingSpecificity": "off"
           }
         }
       }

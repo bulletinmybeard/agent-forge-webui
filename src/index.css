@@ -212,6 +212,9 @@
     color 0.15s,
     text-decoration-color 0.15s;
 }
+a:has(> .screenshot-thumb) {
+  display: block;
+}
 .markdown-content a:hover {
   color: var(--mail-accent-chip, #a5b4fc);
   text-decoration-color: var(--mail-accent-hover, #6366f1);
@@ -340,10 +343,6 @@
   padding: 0.1rem 0.4rem;
   pointer-events: none;
 }
-.markdown-content pre:has(code[data-language]) {
-  padding-top: 1.6em;
-}
-
 .markdown-content table {
   width: 100%;
   border-collapse: collapse;
@@ -378,6 +377,9 @@
 .markdown-content .tinker-block pre {
   overflow: hidden;
   max-width: 100%;
+}
+.markdown-content pre:has(code[data-language]) {
+  padding-top: 1.6em;
 }
 .markdown-content .tinker-block ul,
 .markdown-content .tinker-block ol {
@@ -428,9 +430,6 @@
   transition:
     border-color 0.15s,
     opacity 0.15s;
-}
-a:has(> .screenshot-thumb) {
-  display: block;
 }
 .screenshot-thumb:hover {
   border-color: var(--mail-accent, #6366f1);

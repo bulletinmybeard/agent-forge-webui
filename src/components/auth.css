@@ -54,11 +54,6 @@
   cursor: pointer;
 }
 
-.impersonation-banner button:disabled {
-  cursor: progress;
-  opacity: 0.7;
-}
-
 .impersonation-banner__error {
   color: var(--mail-danger-text, #f2c3ca);
   font-weight: 550;
@@ -137,6 +132,11 @@
 .auth-card button:disabled {
   opacity: 0.6;
   cursor: default;
+}
+
+.impersonation-banner button:disabled {
+  cursor: progress;
+  opacity: 0.7;
 }
 
 .auth-error {

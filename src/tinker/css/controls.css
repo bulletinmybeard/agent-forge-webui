@@ -393,6 +393,8 @@ button.tl-error-jump {
   display: inline-flex;
   align-self: flex-start;
   gap: 4px;
+  margin: 0;
+  min-inline-size: 0;
   padding: 4px;
   background: var(--tl-bg);
   border: 1px solid var(--tl-border-strong);

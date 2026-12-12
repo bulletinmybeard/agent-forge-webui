@@ -354,7 +354,7 @@ export function Segmented<T extends string>({
   disabledTitle?: string
 }) {
   return (
-    <div className="tl-segmented" data-size={size} role="group" aria-label={label}>
+    <fieldset className="tl-segmented" data-size={size} aria-label={label}>
       {options.map((option) => {
         const off = disabled?.includes(option) ?? false
         return (
@@ -374,7 +374,7 @@ export function Segmented<T extends string>({
           </button>
         )
       })}
-    </div>
+    </fieldset>
   )
 }
 
