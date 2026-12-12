@@ -1319,6 +1319,7 @@ html[data-open-links] [data-open-url]:hover {
   font-family: var(--tl-font-mono);
   font-size: 13px;
   line-height: 1.8;
+  white-space: pre-wrap;
 }
 .tl-diff-pair {
   display: grid;
