@@ -11,6 +11,8 @@
  *    are pretty-printed when they parse.
  */
 
+import { parseTinkerBlock } from "./tinkerBlock.js";
+
 const HTML_TAG_RE = /<\/?[A-Za-z][A-Za-z0-9:_-]*(?:\s[^>]*)?>/g;
 
 const JSON_FENCE_LANGS = new Set(["json", "jsonc", "json5"]);
@@ -130,6 +132,26 @@ function splitFences(src) {
 }
 
 /**
+ * A tinker fence that is not component JSON is a list or prose the model
+ * wrapped by mistake. Unwrap it so it does not render as a tinker code card.
+ * Returns null when the fence should stay.
+ */
+function unwrapTinkerFence(body) {
+  const trimmed = body.trimStart();
+  if (parseTinkerBlock(body) || trimmed.startsWith("{") || trimmed.startsWith("[")) return null;
+  const lines = body
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+  if (!lines.length) return "";
+  const listLike = lines.every(
+    (line) => line.length <= 80 && !/\s{2,}/.test(line) && !line.startsWith("#"),
+  );
+  if (!listLike) return `${body.trim()}\n`;
+  return lines.map((line) => (line.startsWith("- ") ? line : `- ${line}`)).join("\n");
+}
+
+/**
  * Escape HTML-like tags outside fenced and inline code; normalize fences.
  */
 export function protectHtmlInMarkdown(src) {
@@ -138,6 +160,10 @@ export function protectHtmlInMarkdown(src) {
   const segments = splitFences(src);
   const out = segments.map((seg) => {
     if (seg.type === "fence") {
+      if ((seg.lang || "").toLowerCase() === "tinker") {
+        const plain = unwrapTinkerFence(seg.body);
+        if (plain !== null) return plain;
+      }
       if (JSON_FENCE_LANGS.has((seg.lang || "").toLowerCase())) {
         const pretty = tryPrettyJson(seg.body);
         if (pretty != null) {

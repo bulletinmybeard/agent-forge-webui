@@ -1,0 +1,327 @@
+.tl-stack {
+  display: flex;
+  flex-direction: column;
+}
+.tl-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+.tl-gap-1 {
+  gap: var(--tl-space-1);
+}
+.tl-gap-2 {
+  gap: var(--tl-space-2);
+}
+.tl-gap-3 {
+  gap: var(--tl-space-3);
+}
+.tl-gap-4 {
+  gap: var(--tl-space-4);
+}
+.tl-gap-5 {
+  gap: var(--tl-space-5);
+}
+.tl-gap-6 {
+  gap: var(--tl-space-6);
+}
+.tl-grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.tl-card {
+  background: var(--tl-surface);
+  border: 1px solid var(--tl-border);
+  border-radius: var(--tl-radius-lg);
+  padding: var(--tl-space-5);
+}
+.tl-panel {
+  background: var(--tl-field);
+  border: 1px solid var(--tl-border);
+  border-radius: 12px;
+  padding: var(--tl-space-4);
+}
+.tl-panel .tl-label {
+  margin-top: 0;
+  margin-bottom: 0.35rem;
+  /*margin-bottom: .75rem;*/
+}
+.tl-panel .tl-help {
+  margin-bottom: 0.75rem;
+}
+.tl-muted {
+  color: var(--tl-text-muted);
+}
+.tl-danger {
+  color: var(--tl-danger);
+}
+.tl-success {
+  color: var(--tl-success);
+}
+.tl-warning {
+  color: var(--tl-warning);
+}
+
+.tl-two-pane {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--tl-space-4);
+}
+.tl-json-panes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "input path"
+    "input result"
+    ". options"
+    ". status";
+  column-gap: var(--tl-space-4);
+  row-gap: var(--tl-space-2);
+}
+.tl-json-input {
+  grid-area: input;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.tl-json-path {
+  grid-area: path;
+}
+.tl-json-result {
+  grid-area: result;
+}
+.tl-json-input .tl-field-head,
+.tl-json-result .tl-field-head {
+  align-items: flex-end;
+}
+.tl-json-result .tl-segmented {
+  align-self: flex-end;
+}
+.tl-json-options {
+  grid-area: options;
+}
+.tl-json-status {
+  grid-area: status;
+}
+.tl-json-input .tl-field {
+  flex: 1;
+  min-height: 0;
+}
+.tl-json-input .tl-textarea,
+.tl-json-input .tl-textarea-wrap {
+  flex: 1;
+  min-height: 0;
+}
+.tl-convert {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-areas:
+    "from . to"
+    "inlab . outlab"
+    "input swap output"
+    ". . indent";
+  column-gap: 8px;
+  row-gap: 8px;
+}
+.tl-convert-from {
+  grid-area: from;
+  min-width: 0;
+}
+.tl-convert-to {
+  grid-area: to;
+  min-width: 0;
+}
+.tl-convert-indent {
+  grid-area: indent;
+  min-width: 0;
+}
+.tl-convert-input,
+.tl-convert-output,
+.tl-convert-input > .tl-field,
+.tl-convert-output > .tl-field {
+  display: contents;
+}
+.tl-convert-input .tl-field-head {
+  grid-area: inlab;
+}
+.tl-convert-output .tl-field-head {
+  grid-area: outlab;
+}
+.tl-convert-input .tl-textarea,
+.tl-convert-output .tl-textarea {
+  min-width: 0;
+  height: 100%;
+}
+.tl-convert-input .tl-textarea {
+  grid-area: input;
+}
+.tl-convert-output .tl-textarea {
+  grid-area: output;
+}
+.tl-convert > .tl-swap-row {
+  grid-area: swap;
+  display: flex;
+  align-items: center;
+  align-self: center;
+}
+.tl-diff-panes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-rows: auto minmax(240px, auto);
+  column-gap: 8px;
+  row-gap: 8px;
+}
+.tl-diff-panes > .tl-field {
+  display: contents;
+}
+.tl-diff-panes > .tl-field:first-of-type .tl-field-head {
+  grid-column: 1;
+  grid-row: 1;
+}
+.tl-diff-panes > .tl-field:first-of-type .tl-textarea {
+  grid-column: 1;
+  grid-row: 2;
+  height: 100%;
+}
+.tl-diff-panes > .tl-swap-row {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+}
+.tl-diff-panes > .tl-field:last-of-type .tl-field-head {
+  grid-column: 3;
+  grid-row: 1;
+}
+.tl-diff-panes > .tl-field:last-of-type .tl-textarea {
+  grid-column: 3;
+  grid-row: 2;
+  height: 100%;
+}
+.tl-schema {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto minmax(240px, auto) auto;
+  column-gap: var(--tl-space-4);
+  row-gap: var(--tl-space-2);
+}
+.tl-schema > .tl-field {
+  display: contents;
+}
+.tl-schema > .tl-field:nth-child(1) .tl-field-head {
+  grid-column: 1;
+  grid-row: 1;
+}
+.tl-schema > .tl-field:nth-child(1) .tl-textarea,
+.tl-schema > .tl-field:nth-child(1) .tl-textarea-wrap {
+  grid-column: 1;
+  grid-row: 2;
+  height: 100%;
+}
+.tl-schema > .tl-field:nth-child(2) .tl-field-head {
+  grid-column: 2;
+  grid-row: 1;
+}
+.tl-schema > .tl-field:nth-child(2) .tl-textarea,
+.tl-schema > .tl-field:nth-child(2) .tl-textarea-wrap {
+  grid-column: 2;
+  grid-row: 2;
+  height: 100%;
+}
+.tl-schema > .tl-field .tl-help {
+  grid-column: 2;
+  grid-row: 3;
+}
+.tl-schema-status {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--tl-space-2);
+}
+@media (max-width: 48rem) {
+  .tl-two-pane,
+  .tl-schema {
+    grid-template-columns: 1fr;
+  }
+  .tl-schema {
+    grid-template-rows: none;
+  }
+  .tl-json-panes {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "input"
+      "path"
+      "result"
+      "options"
+      "status";
+  }
+  .tl-json-input .tl-textarea {
+    min-height: 720px;
+  }
+  .tl-convert {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "from"
+      "inlab"
+      "input"
+      "swap"
+      "to"
+      "outlab"
+      "output"
+      "indent";
+  }
+  .tl-diff-panes {
+    grid-template-columns: 1fr;
+  }
+  .tl-diff-panes > .tl-field:first-of-type .tl-field-head,
+  .tl-diff-panes > .tl-field:first-of-type .tl-textarea,
+  .tl-diff-panes > .tl-swap-row,
+  .tl-diff-panes > .tl-field:last-of-type .tl-field-head,
+  .tl-diff-panes > .tl-field:last-of-type .tl-textarea {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .tl-schema > .tl-field:nth-child(1) .tl-field-head,
+  .tl-schema > .tl-field:nth-child(1) .tl-textarea,
+  .tl-schema > .tl-field:nth-child(1) .tl-textarea-wrap,
+  .tl-schema > .tl-field:nth-child(2) .tl-field-head,
+  .tl-schema > .tl-field:nth-child(2) .tl-textarea,
+  .tl-schema > .tl-field:nth-child(2) .tl-textarea-wrap,
+  .tl-schema > .tl-field .tl-help,
+  .tl-schema-status {
+    grid-column: 1;
+    grid-row: auto;
+    height: auto;
+  }
+}
+.tl-center {
+  text-align: center;
+}
+
+.tl-sr-only {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.tl-steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tl-steps li {
+  padding-left: 4px;
+}

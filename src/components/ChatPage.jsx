@@ -1,5 +1,6 @@
 import { useAgent } from "../hooks/useAgent";
 import useDocumentTitle from "../hooks/useDocumentTitle";
+import useSessionWorkdir from "../hooks/useSessionWorkdir";
 import ChatView from "./ChatView";
 import KnowledgeBar from "./KnowledgeBar";
 import StatusBar from "./StatusBar";
@@ -7,6 +8,7 @@ import StatusBar from "./StatusBar";
 export default function ChatPage() {
   const agent = useAgent();
   useDocumentTitle(agent.sessionTitle);
+  const sessionWorkdir = useSessionWorkdir(agent.sessionId);
 
   return (
     <div className="flex flex-col h-full min-h-0">
@@ -65,6 +67,10 @@ export default function ChatPage() {
         selectedProvider={agent.selectedProvider}
         onProviderChange={agent.setSelectedProvider}
         sessionProviderOverride={agent.sessionInfo?.provider_override ?? null}
+        effortLevels={agent.effortLevels}
+        selectedEffort={agent.selectedEffort}
+        onEffortChange={agent.changeEffort}
+        sessionWorkdir={sessionWorkdir}
       />
     </div>
   );

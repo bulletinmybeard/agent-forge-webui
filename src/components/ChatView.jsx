@@ -188,6 +188,10 @@ export default function ChatView({
   selectedProvider = "default",
   onProviderChange,
   sessionProviderOverride = null, // stamped on session row at create time
+  effortLevels = null,
+  selectedEffort = null,
+  onEffortChange,
+  sessionWorkdir = null, // { workdir, host } for a CLI session
 }) {
   const isEmpty = messages.length === 0 && !running;
 
@@ -375,14 +379,26 @@ export default function ChatView({
     return out;
   }, [profileData]);
 
-  // Model picker: every resolved model string, including abstracts.
+  // Model picker: provider model id as the value, optional profile label
+  // as the visible name. The override still sends the model id.
   const allModels = useMemo(() => {
     if (!profileData?.profiles) return [];
-    const seen = new Set();
-    Object.values(profileData.profiles).forEach(({ model }) => {
-      if (model) seen.add(model);
-    });
-    return [...seen].sort();
+    const byModel = new Map();
+    for (const prof of Object.values(profileData.profiles)) {
+      if (!prof?.model) continue;
+      const label = String(prof.label || "").trim();
+      const prev = byModel.get(prof.model);
+      if (prev === undefined) {
+        byModel.set(prof.model, label);
+      } else if (prev && label && prev !== label) {
+        byModel.set(prof.model, "");
+      } else if (!prev && label) {
+        byModel.set(prof.model, label);
+      }
+    }
+    return [...byModel.entries()]
+      .map(([model, label]) => ({ model, label: label || model }))
+      .sort((a, b) => a.label.localeCompare(b.label));
   }, [profileData]);
 
   const handleSend = (text) => {
@@ -435,6 +451,10 @@ export default function ChatView({
     selectedProvider,
     onProviderChange,
     providerLocked: !!sessionProviderOverride || messages.length > 0,
+    effortLevels,
+    selectedEffort,
+    onEffortChange,
+    sessionWorkdir,
   };
 
   return (

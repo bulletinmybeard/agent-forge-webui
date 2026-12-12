@@ -113,11 +113,15 @@ export default function ProfileModal({ open, onClose, profiles, overrides, onSav
                     className="w-full text-xs bg-gray-800 border border-gray-700 rounded px-2 py-1
                                text-gray-300 focus:outline-none focus:border-indigo-500"
                   >
-                    {allModels.map((m) => (
-                      <option key={m} value={m}>
-                        {m}
-                      </option>
-                    ))}
+                    {allModels.map((m) => {
+                      const model = typeof m === "string" ? m : m.model;
+                      const label = typeof m === "string" ? m : m.label || m.model;
+                      return (
+                        <option key={model} value={model}>
+                          {label}
+                        </option>
+                      );
+                    })}
                   </select>
                 </div>
 

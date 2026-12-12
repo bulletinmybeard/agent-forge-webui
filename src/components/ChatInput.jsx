@@ -1,10 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { rememberRecentMode } from "../lib/modePicker";
+import { isSubmitChord } from "../lib/submitChord";
+import EffortSelector from "./EffortSelector";
 import HelpModal from "./HelpModal";
 import ModeSelector from "./ModeSelector";
 import PromptEditor from "./PromptEditor";
 import PromptQueue from "./PromptQueue";
 import ProviderSelector from "./ProviderSelector";
+import WorkdirChip from "./WorkdirChip";
 
 export const PROMPT_DRAFT_KEY = "agentforge:prompt-draft";
 
@@ -75,6 +78,12 @@ export default function ChatInput({
   selectedProvider = "default",
   onProviderChange,
   providerLocked = false,
+  // Per-session effort (low / medium / high). Stays until the user changes it.
+  effortLevels = null,
+  selectedEffort = null,
+  onEffortChange,
+  // CLI session folder ({ workdir, host }), shown read-only
+  sessionWorkdir = null,
 }) {
   const [text, setText] = useState(() => localStorage.getItem(PROMPT_DRAFT_KEY) || "");
   const [helpOpen, setHelpOpen] = useState(false);
@@ -177,7 +186,7 @@ export default function ChatInput({
   };
 
   const handleKeyDown = (e) => {
-    if (e.key === "Enter" && !e.shiftKey) {
+    if (isSubmitChord(e)) {
       e.preventDefault();
       handleSubmit(e);
       return;
@@ -603,6 +612,19 @@ export default function ChatInput({
                 locked={providerLocked}
                 disabled={inputLocked}
               />
+            )}
+
+            {onEffortChange && (
+              <EffortSelector
+                levels={effortLevels}
+                selected={selectedEffort}
+                onChange={onEffortChange}
+                disabled={inputLocked}
+              />
+            )}
+
+            {sessionWorkdir && (
+              <WorkdirChip workdir={sessionWorkdir.workdir} host={sessionWorkdir.host} />
             )}
 
             {presets.length > 0 &&

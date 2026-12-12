@@ -6,6 +6,29 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.20.0] - 2026-12-12
+
+Needs [AgentForge](https://github.com/bulletinmybeard/agent-forge) **[v0.22.0](https://github.com/bulletinmybeard/agent-forge/releases/tag/v0.22.0)**. That release stores the CLI folder, serves effort levels, and injects the Tinker component instructions.
+
+### Added
+
+- [Tinker Lab](https://tinker.rschu.me/) React components, copied into `src/tinker`. An answer can include a fenced block whose language is `tinker` and whose body is one JSON object: `{"component":"<Name>","props":{...}}`. The names that render are Stats, SimpleTable, KeyValueTable, BreakdownList, DistributionBar, BarChart, MetricComparison, ProgressSummary, Notice, DiffView, ResultList, and Accordion. `"type"` is accepted in place of `"component"`. Fields next to the name are accepted when `props` is missing. A DiffView may use `lines` of `text`, or `rows` with `old` and `new`. Colors follow the active theme. AgentForge adds the instructions when `tinker.enabled` is true (the default). `tinker.enabled: false` leaves answers as markdown. A fence already stored still renders
+- `node src/lib/tinkerBlock.test.js` covers the JSON shapes that mount
+- Effort dropdown in the composer. Levels come from `GET /api/effort-levels`. The choice stays on the chat (`PATCH /api/sessions/{id}`) and goes out on the next prompt as `overrides.effort`. Opening a chat shows the effort stored on that session
+- Sidebar tabs **Web** and **CLI**. The choice is stored in `localStorage` as `agentforge:sidebar-tab`. CLI sessions group by the folder the CLI was started in. Newest folder first. A session with no folder is last, under "Unknown directory". The host is named only when more than one host is in the list. `/Users/<name>/…` and `/home/<name>/…` show as `~/…`. A CLI chat shows that folder as a read-only chip in the composer
+- `node src/lib/sessionGroups.test.js` covers the folder grouping
+- `node src/lib/submitChord.test.js` covers the send chord
+
+### Changed
+
+- Enter in the composer inserts a newline, including inside a code fence. Cmd+Enter or Ctrl+Enter sends. Shift+Enter stays a newline
+- The model dropdown shows the profile label when every profile on that model id agrees. The value sent is still the model id
+
+### Fixed
+
+- A `tinker` fence that is not component JSON is unwrapped. Short lines become one markdown list. Other text stays prose. It does not render as a tinker code card. `node src/lib/markdown.test.js` covers the three-name case and a real Stats fence
+- A Tinker distribution bar or progress bar no longer grows to the screen height. That was a second scrollbar and an empty band under the composer
+
 ## [0.10.0] - 2026-11-14
 
 ### Added

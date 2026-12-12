@@ -233,7 +233,11 @@ export default function MessageList({
   const modelBlockStyle = { backgroundColor: modelBg };
 
   return (
-    <div ref={scrollContainerRef} onScroll={handleScroll} className="flex-1 overflow-y-auto py-4">
+    <div
+      ref={scrollContainerRef}
+      onScroll={handleScroll}
+      className="min-h-0 flex-1 overflow-y-auto py-4"
+    >
       <div className="max-w-6xl mx-auto px-6 space-y-4">
         <div ref={sentinelRef} className="h-0" />
         {hasMoreMessages && loadingMore && (
