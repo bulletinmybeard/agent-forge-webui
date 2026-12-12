@@ -1,11 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-export default function EffortSelector({
-  levels,
-  selected,
-  onChange,
-  disabled = false,
-}) {
+export default function EffortSelector({ levels, selected, onChange, disabled = false }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
 

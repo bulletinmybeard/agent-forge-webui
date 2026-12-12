@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Vite](https://img.shields.io/badge/Vite-8-646cff.svg?logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Biome](https://img.shields.io/badge/lint%2Fformat-Biome-60a5fa.svg?logo=biome&logoColor=white)](https://biomejs.dev/)
-[![Requires AgentForge](https://img.shields.io/badge/requires-AgentForge%200.18.0%2B-blueviolet)](https://github.com/bulletinmybeard/agent-forge/releases/tag/v0.18.0)
+[![Requires AgentForge](https://img.shields.io/badge/requires-AgentForge%200.22.0-blueviolet)](https://github.com/bulletinmybeard/agent-forge/releases/tag/v0.22.0)
 [![Code review: Claude Opus 5](https://img.shields.io/badge/code%20review-Claude%20Opus%205-D97757?logo=claude&logoColor=white)](#pre-release-code-review)
 
 > [!NOTE]
@@ -16,7 +16,9 @@ AgentForge WebUI is a React SPA for [AgentForge](https://github.com/bulletinmybe
 It's a pure frontend: it streams the agent's think > act > observe loop over the backend's `/ws/chat` WebSocket and calls its REST API for sessions, uploads, memory, and configs. It does nothing on its own — a running AgentForge backend is required!
 
 > [!IMPORTANT]
-> **Backend version:** WebUI **0.10.0** needs [AgentForge **v0.20.0**](https://github.com/bulletinmybeard/agent-forge/releases/tag/v0.20.0). The sign-in name is `AGENTFORGE_ADMIN_USERNAME` (default `admin`). The password is `AGENTFORGE_ADMIN_PASSWORD`. There is no email. **Login** as another user uses `POST /api/auth/impersonate`. A 401 from `GET /api/auth/me`, or from a later call other than the login POST, shows the sign-in page. `auth_required: false` leaves the wall down.
+> **Backend version:** WebUI **0.20.0** needs [AgentForge **v0.22.0**](https://github.com/bulletinmybeard/agent-forge/releases/tag/v0.22.0). The sign-in name is `AGENTFORGE_ADMIN_USERNAME` (default `admin`). The password is `AGENTFORGE_ADMIN_PASSWORD`. There is no email. **Login** as another user uses `POST /api/auth/impersonate`. A 401 from `GET /api/auth/me`, or from a later call other than the login POST, shows the sign-in page. `auth_required: false` leaves the wall down.
+> **Tinker Lab:** assistant answers can render [Tinker Lab](https://tinker.rschu.me/) React components from a `tinker` fence (stats, tables, shares, charts, comparisons, progress, notices, diffs, copyable values, accordions). The components live in `src/tinker` and follow the active theme. AgentForge injects the instructions when `tinker.enabled` is true. `false` keeps answers as markdown. A fence already in a saved message still renders.
+> **Effort and CLI chats:** the composer has an effort dropdown (`GET /api/effort-levels`). The sidebar splits **Web** and **CLI** sessions. CLI sessions group by the folder the CLI was started in, and that folder is shown on the composer. Both need v0.22.0.
 > **Prompt queue and live progress:** basic prompt queueing works with AgentForge **[≥ v0.17.0](https://github.com/bulletinmybeard/agent-forge/releases/tag/v0.17.0)**. Correct **Run now** cancellation-card ordering and the model-aware agent, pipeline, parallel-group, and review progress—including persisted model-fallback hops—shipped in **[v0.18.0](https://github.com/bulletinmybeard/agent-forge/releases/tag/v0.18.0)**.
 > **Revised shell command:** the Tools card updates when `tool.call.revised` arrives. That event shipped in **[v0.20.0](https://github.com/bulletinmybeard/agent-forge/releases/tag/v0.20.0)**. An older server never sends it, so the card keeps the command the model sent.
 
@@ -37,6 +39,11 @@ It's a pure frontend: it streams the agent's think > act > observe loop over the
 - **Recap**: idle-triggered running summary of the conversation in a muted block under the last answer, persisted so it survives reloads
 - Eager file uploads: paperclip, clipboard paste, or drag-and-drop with inline thumbnails. Unset attachments persist across reloads
 - GitHub-flavoured Markdown rendering with fenced-code highlighting, and a Monaco-based inline prompt editor
+- [Tinker Lab](https://tinker.rschu.me/) components in an answer when the model emits a `tinker` fence: one JSON object `{"component","props"}`. Rendered names: Stats, SimpleTable, KeyValueTable, BreakdownList, DistributionBar, BarChart, MetricComparison, ProgressSummary, Notice, DiffView, ResultList, Accordion. A fence that is not that object becomes a markdown list or plain text. Colors follow the active theme
+- Effort level on the composer. The choice stays with the chat until changed
+- **Web** and **CLI** tabs in the session sidebar. CLI sessions group by working directory. The host is shown when more than one host is in the list. A CLI chat shows that directory on the composer
+- Cmd+Enter or Ctrl+Enter sends the prompt. Enter adds a line, including inside a code fence
+- The model menu shows a profile label when the profiles for that model id share one. The override still sends the model id
 - Same-origin proxy for `@trip` maps (`/trips`) alongside `/ws`, `/api`, and `/uploads`
 
 ## User accounts
@@ -60,7 +67,7 @@ Model instructions are per person. The admin text is `user_context.md` on the Ag
 
 Prerequisites:
 - **Node 20.19+** (`engines` in `package.json`)
-- A running [AgentForge](https://github.com/bulletinmybeard/agent-forge) backend **[v0.18.0](https://github.com/bulletinmybeard/agent-forge/releases/tag/v0.18.0) or newer** (`scripts/deploy-local.sh` brings the stack up with the web service on `:8200`)
+- A running [AgentForge](https://github.com/bulletinmybeard/agent-forge) backend **[v0.22.0](https://github.com/bulletinmybeard/agent-forge/releases/tag/v0.22.0)** (`scripts/deploy-local.sh` brings the stack up with the web service on `:8200`)
 
 ```bash
 npm install

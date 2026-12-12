@@ -132,7 +132,7 @@ export const useAgent = () => {
 
   useEffect(() => {
     effortTouchedRef.current = false;
-  }, [urlSessionId]);
+  });
 
   const [commandNotes, setCommandNotes] = useState(new Map());
 
