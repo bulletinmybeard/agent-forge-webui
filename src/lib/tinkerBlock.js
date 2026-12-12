@@ -183,7 +183,7 @@ function stats(props) {
 function simpleTable(props) {
   const caption = requiredText(props.caption, 200);
   const columns = columnsOf(props.columns);
-  if (!caption || !columns) return null;
+  if (!caption || !columns || new Set(columns.map((column) => column.id)).size !== columns.length) return null;
   const rows = rowsOf(props.rows, columns, { allowEmpty: true });
   const footer = props.footer == null ? [] : rowsOf(props.footer, columns, { allowEmpty: true });
   if (!rows || !footer) return null;
