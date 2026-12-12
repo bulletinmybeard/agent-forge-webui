@@ -697,7 +697,7 @@ export function FileDrop({
   const [over, setOver] = useState(false)
   const take = (list: FileList | null) => {
     const files = list ? Array.from(list) : []
-    if (files.length > 0) onFiles(files)
+    if (files.length > 0) onFiles(multiple ? files : files.slice(0, 1))
   }
   return (
     <label
