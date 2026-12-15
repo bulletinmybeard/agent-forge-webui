@@ -131,11 +131,97 @@ function splitFences(src) {
   return segments;
 }
 
-/**
- * A tinker fence that is not component JSON is a list or prose the model
- * wrapped by mistake. Unwrap it so it does not render as a tinker code card.
- * Returns null when the fence should stay.
- */
+function jsonObjectEnd(text, start) {
+  if (text[start] !== "{") return -1;
+  let depth = 0;
+  let inString = false;
+  let escaped = false;
+  for (let i = start; i < text.length; i++) {
+    const ch = text[i];
+    if (inString) {
+      if (escaped) {
+        escaped = false;
+        continue;
+      }
+      if (ch === "\\") {
+        escaped = true;
+        continue;
+      }
+      if (ch === '"') inString = false;
+      continue;
+    }
+    if (ch === '"') {
+      inString = true;
+      continue;
+    }
+    if (ch === "{") depth++;
+    else if (ch === "}") {
+      depth--;
+      if (depth === 0) return i + 1;
+    }
+  }
+  return -1;
+}
+
+// A component object sitting in the prose, not in a fence. The model often
+// emits {"component":...} between paragraphs. Lift those into tinker fences.
+function liftBareTinkerJson(text) {
+  let out = "";
+  let i = 0;
+  while (i < text.length) {
+    if (text[i] === "`") {
+      const ticks = text.slice(i).match(/^`+/)[0];
+      const close = text.indexOf(ticks, i + ticks.length);
+      if (close === -1) {
+        out += text.slice(i);
+        break;
+      }
+      const end = close + ticks.length;
+      out += text.slice(i, end);
+      i = end;
+      continue;
+    }
+    if (text[i] === "{") {
+      const end = jsonObjectEnd(text, i);
+      if (end > i) {
+        const slice = text.slice(i, end);
+        if (parseTinkerBlock(slice)) {
+          out += `\n\n\`\`\`tinker\n${slice.trim()}\n\`\`\`\n\n`;
+          i = end;
+          continue;
+        }
+      }
+    }
+    out += text[i];
+    i++;
+  }
+  return out;
+}
+
+function escapeProse(value) {
+  const inlineRe = /(`+)((?:(?!\1).|\n)*?)\1/g;
+  let last = 0;
+  let text = "";
+  for (const match of value.matchAll(inlineRe)) {
+    text += escapeHtmlTags(value.slice(last, match.index));
+    text += match[0];
+    last = match.index + match[0].length;
+  }
+  text += escapeHtmlTags(value.slice(last));
+  return text;
+}
+
+function proseWithTinker(value) {
+  const lifted = liftBareTinkerJson(value);
+  if (lifted === value) return escapeProse(value);
+  return splitFences(lifted)
+    .map((seg) => (seg.type === "fence" ? seg.value : escapeProse(seg.value)))
+    .join("\n");
+}
+
+// A tinker fence that is not component JSON is a list or prose the model
+// wrapped by mistake. Unwrap it so it does not render as a tinker code card.
+// Returns null when the fence should stay.
 function unwrapTinkerFence(body) {
   const trimmed = body.trimStart();
   if (parseTinkerBlock(body) || trimmed.startsWith("{") || trimmed.startsWith("[")) return null;
@@ -175,23 +261,16 @@ export function protectHtmlInMarkdown(src) {
       return seg.value;
     }
 
+    if (parseTinkerBlock(seg.value)) {
+      return `\`\`\`tinker\n${seg.value.trim()}\n\`\`\``;
+    }
+
     const prettyJson = tryPrettyJson(seg.value);
     if (prettyJson != null) {
       return `\`\`\`json\n${prettyJson}\n\`\`\``;
     }
 
-    // Escape HTML tags in prose only; leave inline `code` spans as-is.
-    const value = seg.value;
-    const inlineRe = /(`+)((?:(?!\1).|\n)*?)\1/g;
-    let last = 0;
-    let text = "";
-    for (const m of value.matchAll(inlineRe)) {
-      text += escapeHtmlTags(value.slice(last, m.index));
-      text += m[0];
-      last = m.index + m[0].length;
-    }
-    text += escapeHtmlTags(value.slice(last));
-    return text;
+    return proseWithTinker(seg.value);
   });
 
   return out.join("\n");

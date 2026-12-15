@@ -19,11 +19,39 @@ export const sessionIdFromPath = (pathname) => {
   }
 };
 
+export const MODE_STICKY_KEY = "agentforge:mode-sticky";
+
+export const readModeSticky = () => {
+  try {
+    return localStorage.getItem(MODE_STICKY_KEY) === "1";
+  } catch {
+    return false;
+  }
+};
+
+export const writeModeSticky = (on) => {
+  try {
+    localStorage.setItem(MODE_STICKY_KEY, on ? "1" : "0");
+  } catch {
+    /* private mode / quota */
+  }
+};
+
 // Draft wins only while an unsent prompt is still in the composer.
-// Otherwise an existing session uses its stored mode, and a new chat starts at chat.
-export const initialPickerMode = ({ sessionId, promptDraft, modeDraft, sessionMode }) => {
+// Sticky on: an existing session uses the mode it was routed to.
+// Sticky off: only a mode the user picked. Otherwise chat, so the next
+// prompt is routed again instead of repeating the last mode.
+export const initialPickerMode = ({
+  sessionId,
+  promptDraft,
+  modeDraft,
+  sessionMode,
+  sticky = true,
+  pickedMode,
+}) => {
   if (promptDraft && modeDraft) return modeDraft;
-  if (sessionId && sessionMode) return sessionMode;
+  if (sticky && sessionId && sessionMode) return sessionMode;
+  if (!sticky && pickedMode) return pickedMode;
   return "chat";
 };
 

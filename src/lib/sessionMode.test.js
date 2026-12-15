@@ -54,6 +54,38 @@ assert(
   initialPickerMode({ sessionId: "", promptDraft: "", modeDraft: "", sessionMode: "" }) === "chat",
   "new chat defaults to chat",
 );
+assert(
+  initialPickerMode({
+    sessionId: "s1",
+    promptDraft: "",
+    modeDraft: "",
+    sessionMode: "review",
+    sticky: false,
+  }) === "chat",
+  "sticky off ignores the routed mode",
+);
+assert(
+  initialPickerMode({
+    sessionId: "s1",
+    promptDraft: "",
+    modeDraft: "",
+    sessionMode: "review",
+    sticky: false,
+    pickedMode: "sql",
+  }) === "sql",
+  "sticky off keeps a mode the user picked",
+);
+assert(
+  initialPickerMode({
+    sessionId: "s1",
+    promptDraft: "draft",
+    modeDraft: "agent",
+    sessionMode: "review",
+    sticky: false,
+    pickedMode: "sql",
+  }) === "agent",
+  "unsent prompt still wins when sticky is off",
+);
 
 assert(resolveModeId("web_search", aliasToMode) === "web", "web_search maps to web");
 assert(resolveModeId("discovery", aliasToMode) === "discover", "discovery maps to discover");

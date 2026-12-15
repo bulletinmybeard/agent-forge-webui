@@ -7,7 +7,9 @@ import {
   detectModeFromMessages,
   initialPickerMode,
   MODE_DRAFT_KEY,
+  readModeSticky,
   sessionIdFromPath,
+  writeModeSticky,
 } from "../lib/sessionMode";
 import BookmarksModal from "./BookmarksModal";
 import { CanvasPanel } from "./CanvasPanel";
@@ -50,6 +52,7 @@ const WelcomeGreeting = () => {
 
 // Per-session only — new chats must not inherit the previous mode/overrides.
 const MODE_PREFIX = "agentforge:mode:";
+const PICKED_PREFIX = "agentforge:mode-picked:";
 const PROFILE_OVERRIDES_PREFIX = "agentforge:profile-overrides:";
 // Old global key. Cleared on write. The unsent-prompt mode is MODE_DRAFT_KEY.
 const MODE_DRAFT_LEGACY_KEY = "agentforge:mode-draft";
@@ -79,6 +82,36 @@ const writeSessionMode = (sessionId, modeId) => {
     /* private mode / quota */
   }
 };
+
+const readPickedMode = (sessionId) => {
+  if (!sessionId) return "";
+  try {
+    return localStorage.getItem(`${PICKED_PREFIX}${sessionId}`) || "";
+  } catch {
+    return "";
+  }
+};
+
+const writePickedMode = (sessionId, modeId) => {
+  if (!sessionId) return;
+  try {
+    const key = `${PICKED_PREFIX}${sessionId}`;
+    if (modeId && modeId !== "chat") localStorage.setItem(key, modeId);
+    else localStorage.removeItem(key);
+  } catch {
+    /* private mode / quota */
+  }
+};
+
+const pickerMode = (sessionId, sticky) =>
+  initialPickerMode({
+    sessionId,
+    promptDraft: storageGet(PROMPT_DRAFT_KEY),
+    modeDraft: storageGet(MODE_DRAFT_KEY),
+    sessionMode: readSessionMode(sessionId),
+    sticky,
+    pickedMode: readPickedMode(sessionId),
+  });
 
 const profileOverridesKey = (sessionId) =>
   sessionId ? `${PROFILE_OVERRIDES_PREFIX}${sessionId}` : null;
@@ -227,14 +260,10 @@ export default function ChatView({
 
   // Unsent prompt keeps the mode that was picked with it. Otherwise use the
   // mode stored for this session. Chat is the new-chat default.
-  const [selectedMode, setSelectedMode] = useState(() =>
-    initialPickerMode({
-      sessionId,
-      promptDraft: storageGet(PROMPT_DRAFT_KEY),
-      modeDraft: storageGet(MODE_DRAFT_KEY),
-      sessionMode: readSessionMode(sessionId),
-    }),
-  );
+  const [modeSticky, setModeSticky] = useState(readModeSticky);
+  const modeStickyRef = useRef(modeSticky);
+  modeStickyRef.current = modeSticky;
+  const [selectedMode, setSelectedMode] = useState(() => pickerMode(sessionId, readModeSticky()));
   const selectedModeRef = useRef(selectedMode);
   selectedModeRef.current = selectedMode;
   // A manual pick sticks. Route cards must not pull the picker back.
@@ -245,6 +274,16 @@ export default function ChatView({
   const selectMode = (id) => {
     modeTouchedRef.current = true;
     setSelectedMode(id);
+    const sid = sessionId || sessionIdFromPath(window.location.pathname);
+    if (sid) writePickedMode(sid, id);
+  };
+
+  const toggleModeSticky = (on) => {
+    writeModeSticky(on);
+    setModeSticky(on);
+    if (on || modeTouchedRef.current) return;
+    const sid = sessionId || sessionIdFromPath(window.location.pathname);
+    setSelectedMode(readPickedMode(sid) || "chat");
   };
 
   useEffect(() => {
@@ -261,11 +300,24 @@ export default function ChatView({
     }
     if (prevKey === "__new__" && sessionId) {
       writeSessionMode(sessionId, selectedModeRef.current);
+      if (selectedModeRef.current && selectedModeRef.current !== "chat") {
+        writePickedMode(sessionId, selectedModeRef.current);
+      }
       writeModeDraft(selectedModeRef.current);
       return;
     }
     const drafted = storageGet(PROMPT_DRAFT_KEY) ? storageGet(MODE_DRAFT_KEY) : "";
-    setSelectedMode(drafted || (sessionId ? readSessionMode(sessionId) : "chat"));
+    setSelectedMode(
+      drafted ||
+        (sessionId
+          ? initialPickerMode({
+              sessionId,
+              sessionMode: readSessionMode(sessionId),
+              sticky: modeStickyRef.current,
+              pickedMode: readPickedMode(sessionId),
+            })
+          : "chat"),
+    );
   }, [sessionId, urlMode]);
 
   useEffect(() => {
@@ -290,6 +342,7 @@ export default function ChatView({
   }, [sessionId, selectedMode, urlMode]);
 
   useEffect(() => {
+    if (!modeSticky) return;
     if (urlMode || searchParams.get("mode")) return;
     if (modeTouchedRef.current) return;
     if (storageGet(PROMPT_DRAFT_KEY)) return;
@@ -297,7 +350,7 @@ export default function ChatView({
     const detected = detectModeFromMessages(messages, aliasToMode);
     if (!detected || detected === selectedModeRef.current) return;
     setSelectedMode(detected);
-  }, [sessionId, historyLoaded, messages, aliasToMode, urlMode, searchParams]);
+  }, [sessionId, historyLoaded, messages, aliasToMode, urlMode, searchParams, modeSticky]);
 
   const PRIVATE_MODES = useMemo(() => new Set(["monitor", "scheduler", "cloud", "gitlab"]), []);
   const autoPrivateRef = useRef(false);
@@ -432,6 +485,8 @@ export default function ChatView({
     modes,
     selectedMode,
     onModeChange: selectMode,
+    modeSticky,
+    onModeStickyChange: toggleModeSticky,
     incognito,
     onToggleIncognito,
     noHistory,

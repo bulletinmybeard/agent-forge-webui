@@ -147,4 +147,40 @@ const assert = (cond, msg) => {
   assert(out.includes('"component":"Stats"'), `json kept: ${out}`);
 }
 
+// A component object in the prose becomes a tinker fence. The sentences stay.
+{
+  const table =
+    '{"component":"KeyValueTable","props":{"rows":[{"key":"App","value":"Saracroche"},{"key":"Price","value":"Free"}]}}';
+  const src = `Yes, it fits.\n\n${table}\n\n## How it does prefixes`;
+  const out = protectHtmlInMarkdown(src);
+  assert(out.includes("Yes, it fits."), `prose before stays: ${out}`);
+  assert(out.includes("## How it does prefixes"), `prose after stays: ${out}`);
+  assert(out.includes("```tinker"), `bare object is fenced: ${out}`);
+  assert(out.includes('"component":"KeyValueTable"'), `table json kept: ${out}`);
+}
+
+{
+  const table =
+    '{"component":"SimpleTable","props":{"caption":"Begone vs Saracroche","columns":[{"id":"f","label":"Field"},{"id":"begone","label":"Begone"}],"rows":[{"id":"price","cells":{"f":"Price","begone":"Free"}}]}}';
+  const src = `Good find.\n\n${table}\n\n## Why it is free`;
+  const out = protectHtmlInMarkdown(src);
+  assert(out.includes("```tinker"), `simple table is fenced: ${out}`);
+  assert(out.includes("Good find."), `lead stays: ${out}`);
+  assert(!out.includes("```json"), `not a json card: ${out}`);
+}
+
+{
+  const src =
+    'Use `{"component":"Stats","props":{"items":[{"value":"1","label":"n"}]}}` in a fence.';
+  const out = protectHtmlInMarkdown(src);
+  assert(!out.includes("```tinker"), `inline code is not lifted: ${out}`);
+}
+
+{
+  const src = 'A set {a, b} is not a component.\n\n{"a":1}';
+  const out = protectHtmlInMarkdown(src);
+  assert(out.includes("{a, b}"), `braces stay: ${out}`);
+  assert(!out.includes("```tinker"), `plain json is not a component: ${out}`);
+}
+
 console.log("markdown.test.js: all ok");

@@ -54,6 +54,8 @@ export default function ChatInput({
   onCompactSession,
   selectedMode = "chat",
   onModeChange,
+  modeSticky = false,
+  onModeStickyChange,
   modes = [],
   incognito = false,
   onToggleIncognito,
@@ -602,6 +604,29 @@ export default function ChatInput({
                 onChange={onModeChange}
                 disabled={inputLocked}
               />
+            )}
+
+            {onModeStickyChange && (
+              <label
+                title="Keep the mode this chat was routed to. Off leaves the picker on @chat or @agent, so the next prompt is routed again."
+                className={`flex items-center gap-1.5 px-2.5 py-2 rounded-lg border text-xs font-medium
+                            bg-gray-800 cursor-pointer select-none
+                            ${
+                              modeSticky
+                                ? "border-gray-600 text-gray-200"
+                                : "border-gray-700 text-gray-400 hover:border-gray-600 hover:text-gray-300"
+                            }
+                            ${inputLocked ? "opacity-40 cursor-not-allowed" : ""}`}
+              >
+                <input
+                  type="checkbox"
+                  checked={modeSticky}
+                  disabled={inputLocked}
+                  onChange={(event) => onModeStickyChange(event.target.checked)}
+                  className="accent-gray-300"
+                />
+                Sticky
+              </label>
             )}
 
             {onProviderChange && (providers || providerLocked) && (
